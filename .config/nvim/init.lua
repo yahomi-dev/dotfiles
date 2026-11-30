@@ -32,3 +32,9 @@ if vim.fn.has('mac') == 1 then
     autocmd InsertLeave * silent !/opt/homebrew/bin/im-select com.apple.keylayout.ABC
   ]])
 end
+
+-- マシン固有の設定は git 管理外の lua/local.lua に書き、存在するときだけ読み込む
+local local_config = vim.fn.stdpath('config') .. '/lua/local.lua'
+if vim.uv.fs_stat(local_config) then
+  dofile(local_config)
+end
