@@ -154,7 +154,6 @@ alias cleanup_undo='find ~/.vim/undodir -type f -size +10M -exec rm {} \;'
 
 ## テスト用のneovim起動
 alias nvim-test='nvim -u ~/nvim-test/init.lua'
-alias nvim='NVIM_APPNAME=nvim-pack nvim'
 alias snvim='NVIM_APPNAME=nvim-sub nvim'
 alias pnvim='nvim'
 
@@ -214,7 +213,7 @@ fi
 if [ "$IS_WSL" = 1 ]; then
   alias cddes='cd ~/dev/ytt-links-design-system'
   alias cda='cd ~/dev/atomhanreiai'
-  alias cdn='cd ~/.config/nvim-pack/'
+  alias cdn='cd ~/.config/nvim/'
   alias cdl='cd ~/dev/ckdcorsap/liferay'
   alias cdk='cd ~/memo/hp-reborn/docs/記事動的化'
   alias ii='explorer.exe'

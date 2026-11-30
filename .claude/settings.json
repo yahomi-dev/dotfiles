@@ -3,7 +3,6 @@
     "CLAUDE_CODE_NO_FLICKER": "1",
     "CLAUDE_CODE_THRIFTY_SONIC": "false",
     "EDITOR": "nvim",
-    "NVIM_APPNAME": "nvim-pack",
     "DAILY_REPORT_DIR": "~/memo/ai-agent"
   },
   "attribution": {

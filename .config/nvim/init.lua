@@ -1,30 +1,34 @@
 -- 高速化
 if vim.loader then
-	vim.loader.enable()
+  vim.loader.enable()
 end
 
--- すべてのオートコマンドをクリア
 vim.cmd('autocmd!')
 
-if vim.g.vscode then
-	-- VS Code用の設定ディレクトリにあるinit.luaを読み込み
-	vim.opt.rtp:prepend(vim.fn.stdpath('config') .. '/vscode_config')
-	dofile(vim.fn.stdpath('config') .. '/vscode_config/init.lua')
-else
-	require('config.options')
+-- Homebrew と mise の PATH を追加
+vim.env.PATH = vim.env.PATH .. ':/opt/homebrew/bin' .. ':' .. vim.fn.expand('~/.local/share/mise/shims')
 
-	require('config.keymaps')
+-- leader キーはプラグイン読み込みより前に設定する
+vim.g.mapleader = ' '
+vim.g.maplocalleader = ' '
 
-	require('config.lazy')
+-- プラグイン（vim.pack）
+local ok, err = pcall(require, 'plugins.init')
+if not ok then
+  vim.notify('plugins.init error: ' .. tostring(err), vim.log.levels.ERROR)
+end
 
-	-- colorScheme
-	-- vim.cmd.colorscheme('habamax')
-	-- vim.cmd.colorscheme('ayu')
-	vim.cmd.colorscheme('catppuccin')
-	-- vim.cmd.colorscheme('everforest')
-	-- vim.cmd('colorscheme github_dark')
+-- 基本設定
+require('config.options')
+require('config.keymaps')
 
-	vim.cmd([[
-    :autocmd InsertLeave * :silent !/opt/homebrew/bin/im-select com.apple.keylayout.ABC
+-- LSP・TreeSitter はプラグイン読み込み後
+require('config.lsp')
+require('config.treesitter')
+
+-- 日本語入力の自動切換え（macOS のみ）
+if vim.fn.has('mac') == 1 then
+  vim.cmd([[
+    autocmd InsertLeave * silent !/opt/homebrew/bin/im-select com.apple.keylayout.ABC
   ]])
 end
