@@ -60,7 +60,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node $HOME/.claude/hooks/deny-env-access.ts"
+            "command": "node $HOME/.claude/hooks/deny-env-access.ts",
+            "onFailure": "block"
           }
         ]
       },
@@ -186,6 +187,12 @@
     "command": "node ~/.claude/statusline-v2.mjs",
     "padding": 0
   },
+  "enabledPlugins": {
+    "lua-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  },
   "effortLevel": "high",
   "modelSettings": {
     "claude-fable-5-1": {
@@ -201,16 +208,10 @@
       "effortLevel": "high"
     }
   },
+  "advisorModel": "fable",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
+  "theme": "dark",
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "enabledPlugins": {
-    "lua-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
-  },
-  "advisorModel": "fable",
-  "theme": "dark"
+  "skipAutoPermissionPrompt": true
 }
