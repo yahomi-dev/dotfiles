@@ -155,7 +155,6 @@ alias cleanup_undo='find ~/.vim/undodir -type f -size +10M -exec rm {} \;'
 ## テスト用のneovim起動
 alias nvim-test='nvim -u ~/nvim-test/init.lua'
 alias snvim='NVIM_APPNAME=nvim-sub nvim'
-alias pnvim='nvim'
 
 # ls: exa があれば使い、無ければ coreutils の ls にフォールバックする
 if command -v exa > /dev/null; then
