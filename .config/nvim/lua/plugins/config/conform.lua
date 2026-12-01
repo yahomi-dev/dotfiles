@@ -1,3 +1,17 @@
+-- バッファのパスを含むプロジェクトのうち、最も深いプロジェクトの設定を返す
+local function find_project(buf_path, projects)
+  local best_root, best_config
+  for project_root, config in pairs(projects) do
+    -- キーの末尾のスラッシュの有無に関係なく、パスの区切りで一致させる
+    local root = project_root:gsub('/+$', '')
+    local inside = buf_path == root or vim.startswith(buf_path, root .. '/')
+    if inside and (not best_root or #root > #best_root) then
+      best_root, best_config = root, config
+    end
+  end
+  return best_config
+end
+
 require('conform').setup {
   formatters_by_ft = {
     lua = { 'stylua' },
@@ -20,21 +34,18 @@ require('conform').setup {
     local ft = vim.bo[bufnr].filetype
     local ok, projects = pcall(require, 'config.formatter_projects')
 
-    if ok then
-      for project_root, config in pairs(projects) do
-        if vim.startswith(buf_path, project_root) then
-          if not config.enabled then
-            return nil
-          end
-          if config.formatters_by_ft and config.formatters_by_ft[ft] then
-            return {
-              timeout_ms = 500,
-              lsp_format = 'fallback',
-              formatters = config.formatters_by_ft[ft],
-            }
-          end
-          break
-        end
+    local config = ok and find_project(buf_path, projects) or nil
+
+    if config then
+      if not config.enabled then
+        return nil
+      end
+      if config.formatters_by_ft and config.formatters_by_ft[ft] then
+        return {
+          timeout_ms = 500,
+          lsp_format = 'fallback',
+          formatters = config.formatters_by_ft[ft],
+        }
       end
     end
 

@@ -17,13 +17,6 @@
 -- エントリがないプロジェクトはデフォルト設定を使用
 
 return {
-  [vim.fn.expand('.config/nvim-pack/lua/config')] = {
-    enabled = false,
-    formatters_by_ft = {
-      lua = { 'styLua' },
-    },
-  },
-
   [vim.fn.expand('~/study/harness-work-flow/data/')] = {
     enabled = false,
   },

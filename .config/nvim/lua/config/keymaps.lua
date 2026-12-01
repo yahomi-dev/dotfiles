@@ -94,7 +94,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
     local opts = { buffer = args.buf }
     map('n', 'K', vim.lsp.buf.hover, opts)
-    map('n', 'L', vim.diagnostic.open_float, opts)
+    map('n', ';e', vim.diagnostic.open_float, opts)
     map('n', '<C-k>', vim.lsp.buf.signature_help, opts)
     map('n', ';d', vim.lsp.buf.definition, opts)
     map('n', ';i', '<Cmd>Telescope lsp_implementations<CR>', opts)
