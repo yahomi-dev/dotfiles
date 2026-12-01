@@ -45,14 +45,6 @@
       "rev": "3fc07577bc628a967eca22500b5bad5a0b7bd55f",
       "src": "https://github.com/echasnovski/mini.map"
     },
-    "neo-tree.nvim": {
-      "rev": "760d9701953ad2b0277fe9776ba99bb011ecac2b",
-      "src": "https://github.com/nvim-neo-tree/neo-tree.nvim"
-    },
-    "nui.nvim": {
-      "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
-      "src": "https://github.com/MunifTanjim/nui.nvim"
-    },
     "nvim": {
       "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
       "src": "https://github.com/catppuccin/nvim"
@@ -67,7 +59,8 @@
     },
     "nvim-treesitter": {
       "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
     },
     "nvim-web-devicons": {
       "rev": "0dc0cfb0c6858041174a53c7aa4adaf65e994b3c",
@@ -96,10 +89,6 @@
     "vim-fern": {
       "rev": "eaf8395c355bbc1e09d273b59affc92ede28dadd",
       "src": "https://github.com/lambdalisue/vim-fern"
-    },
-    "vim-fern-git-status": {
-      "rev": "151336335d3b6975153dad77e60049ca7111da8e",
-      "src": "https://github.com/lambdalisue/vim-fern-git-status"
     },
     "vim-fern-renderer-nerdfont": {
       "rev": "325629c68eb543229715b68920fbcb92b206beb6",
