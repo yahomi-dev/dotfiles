@@ -27,7 +27,8 @@ vim.pack.add {
 
   -- 補完
   'https://github.com/rafamadriz/friendly-snippets',
-  'https://github.com/saghen/blink.cmp',
+  -- main は V2 の開発版で blink.lib が必須なので、v1 のリリースに固定する
+  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range('1.*') },
 
   -- カラースキーム
   'https://github.com/catppuccin/nvim',
