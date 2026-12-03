@@ -46,8 +46,18 @@ vim.lsp.config('jsonls', {
   },
 })
 
+-- ホーム直下にロックファイルや biome.json があると、lspconfig の root_dir がホームを返し、Biome がホーム以下を走査する
+-- ルートがホームのときは接続しない
+local home = vim.uv.os_homedir()
+local biome_root_dir = vim.lsp.config.biome.root_dir
 vim.lsp.config('biome', {
-  root_markers = { 'biome.json', 'biome.jsonc' },
+  root_dir = function(bufnr, on_dir)
+    biome_root_dir(bufnr, function(root)
+      if root ~= home then
+        on_dir(root)
+      end
+    end)
+  end,
 })
 
 -- インレイヒント有効化
