@@ -1,3 +1,6 @@
+-- 終了時に、実行中の整形の完了を待つ上限
+local EXIT_TIMEOUT_MS = 3000
+
 -- バッファのパスを含むプロジェクトのうち、最も深いプロジェクトの設定を返す
 local function find_project(buf_path, projects)
   local best_root, best_config
@@ -25,7 +28,8 @@ require('conform').setup {
     css = { 'biome' },
   },
 
-  format_on_save = function(bufnr)
+  -- 保存の後に非同期で整形し、整形の完了後にもう一度保存する
+  format_after_save = function(bufnr)
     local buf_path = vim.api.nvim_buf_get_name(bufnr)
     if buf_path == '' then
       return nil
@@ -42,14 +46,14 @@ require('conform').setup {
       end
       if config.formatters_by_ft and config.formatters_by_ft[ft] then
         return {
-          timeout_ms = 500,
+          timeout_ms = EXIT_TIMEOUT_MS,
           lsp_format = 'fallback',
           formatters = config.formatters_by_ft[ft],
         }
       end
     end
 
-    return { timeout_ms = 500, lsp_format = 'fallback' }
+    return { timeout_ms = EXIT_TIMEOUT_MS, lsp_format = 'fallback' }
   end,
 }
 
