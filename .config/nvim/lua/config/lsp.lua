@@ -6,6 +6,7 @@ local servers = {
   'biome',
   'tailwindcss',
   'jsonls',
+  'ty',
 }
 
 require('mason').setup()
@@ -57,6 +58,25 @@ vim.lsp.config('biome', {
         on_dir(root)
       end
     end)
+  end,
+})
+
+-- ルートの目印が無いファイルでは、ty が Neovim の作業ディレクトリ以下を走査する
+-- ファイルの実在するディレクトリをルートにし、ルートがホームのときは接続しない
+local ty_root_markers = vim.lsp.config.ty.root_markers
+vim.lsp.config('ty', {
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, ty_root_markers)
+    local name = vim.api.nvim_buf_get_name(bufnr)
+    if not root and name ~= '' and vim.bo[bufnr].buftype == '' then
+      local dir = vim.fs.dirname(name)
+      if vim.fn.isdirectory(dir) == 1 then
+        root = dir
+      end
+    end
+    if root and root ~= home then
+      on_dir(root)
+    end
   end,
 })
 
