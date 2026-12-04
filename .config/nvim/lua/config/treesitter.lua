@@ -13,6 +13,7 @@ require('nvim-treesitter').install {
   'markdown',
   'markdown_inline',
   'bash',
+  'python',
   'vim',
   'vimdoc',
 }
