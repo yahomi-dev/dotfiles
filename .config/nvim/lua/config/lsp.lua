@@ -7,6 +7,7 @@ local servers = {
   'tailwindcss',
   'jsonls',
   'ty',
+  'ruff',
 }
 
 require('mason').setup()

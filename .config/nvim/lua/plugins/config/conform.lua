@@ -15,9 +15,28 @@ local function find_project(buf_path, projects)
   return best_config
 end
 
+-- バッファのファイルに適用される ruff の設定があるかを返す
+-- ruff と同じく、[tool.ruff] の無い pyproject.toml は設定として扱わず、上位のディレクトリを探す
+local function has_ruff_config(bufnr)
+  local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+  local names = { 'ruff.toml', '.ruff.toml', 'pyproject.toml' }
+  for _, path in ipairs(vim.fs.find(names, { upward = true, path = dir, limit = math.huge })) do
+    if vim.fs.basename(path) ~= 'pyproject.toml' then
+      return true
+    end
+    for _, line in ipairs(vim.fn.readfile(path)) do
+      if line:match('^%s*%[tool%.ruff[%].]') then
+        return true
+      end
+    end
+  end
+  return false
+end
+
 require('conform').setup {
   formatters_by_ft = {
     lua = { 'stylua' },
+    python = { 'ruff_format' },
     typescript = { 'biome' },
     javascript = { 'biome' },
     typescriptreact = { 'biome' },
@@ -51,6 +70,11 @@ require('conform').setup {
           formatters = config.formatters_by_ft[ft],
         }
       end
+    end
+
+    -- ruff の設定が無いプロジェクトの Python は、既存のスタイルを保つために保存時に整形しない
+    if ft == 'python' and not has_ruff_config(bufnr) then
+      return nil
     end
 
     return { timeout_ms = EXIT_TIMEOUT_MS, lsp_format = 'fallback' }
