@@ -53,7 +53,6 @@ vim.pack.add {
 
   -- UI
   'https://github.com/nvim-lualine/lualine.nvim',
-  'https://github.com/stevearc/oil.nvim',
 
   -- ファイラー（fern）
   'https://github.com/lambdalisue/vim-fern',
@@ -77,7 +76,6 @@ end
 safe_require('plugins.config.catppuccin')
 safe_require('plugins.config.blink')
 safe_require('plugins.config.lualine')
-safe_require('plugins.config.oil')
 safe_require('plugins.config.fern')
 safe_require('plugins.config.telescope')
 safe_require('plugins.config.gitsigns')
