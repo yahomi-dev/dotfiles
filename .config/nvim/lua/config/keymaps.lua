@@ -31,7 +31,20 @@ nmap('<C-j>', '<C-w>j')
 nmap('<C-l>', '<C-w>l')
 
 -- バッファ移動
-nmap('<S-l>', ':bnext<CR>')
+-- 診断の表示は L から ;e に移動した (2026-12-10 から移行期間)
+-- TODO: 手が慣れたら案内を削除し、':bnext<CR>' のマッピングに戻す
+nmap('<S-l>', function()
+  local row = vim.api.nvim_win_get_cursor(0)[1] - 1
+  local has_diagnostic = #vim.diagnostic.get(0, { lnum = row }) > 0
+  local ok, err = pcall(vim.cmd.bnext)
+  if not ok then
+    vim.notify((tostring(err):gsub('^Vim%(%w+%):', '')), vim.log.levels.ERROR)
+    return
+  end
+  if has_diagnostic then
+    vim.notify('診断の表示は ;e に移動しました (L はバッファ移動です)', vim.log.levels.WARN)
+  end
+end)
 nmap('<S-h>', ':bprevious<CR>')
 
 -- インデント維持
@@ -39,7 +52,12 @@ map('v', '<', '<gv')
 map('v', '>', '>gv')
 
 -- 検索ハイライト解除
-map('n', '<Esc><Esc>', ':nohl<CR>', { noremap = true, silent = true })
+-- <C-l> をウィンドウ移動に使っているので、0.13 の複数カーソルもここで解除する
+local multicursor_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+map('n', '<Esc><Esc>', function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, multicursor_ns, 0, -1)
+end, { noremap = true, silent = true })
 
 -- 検索時に画面中央に
 nmap('n', 'nzz')
@@ -102,6 +120,14 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('n', ';r', '<Cmd>Telescope lsp_references<CR>', opts)
     map('n', ';a', vim.lsp.buf.code_action, opts)
     map('n', '<leader>rn', vim.lsp.buf.rename, opts)
-    map('n', 'zq', '<Cmd>Telescope diagnostics<CR>', opts)
+    -- 診断の一覧は <leader>fd に移動した (2026-12-10 から移行期間)
+    -- TODO: 手が慣れたら削除し、zq を 0.13 の複数カーソルの zq{motion} に空ける
+    map('n', 'zq', function()
+      vim.notify(
+        '診断の一覧は <leader>fd に移動しました (zq は移行期間の後に削除します)',
+        vim.log.levels.WARN
+      )
+      vim.cmd('Telescope diagnostics')
+    end, opts)
   end,
 })
