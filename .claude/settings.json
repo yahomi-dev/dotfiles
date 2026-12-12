@@ -217,7 +217,7 @@
       "effortLevel": "high"
     }
   },
-  "advisorModel": "fable",
+  "autoCompactWindow": 400000,
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
