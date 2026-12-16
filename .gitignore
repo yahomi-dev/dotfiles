@@ -47,5 +47,6 @@ __pycache__/
 
 # 仕事用のプロファイル (CLAUDE_CONFIG_DIR=~/.claude-work) の実行時に作られるもの
 .claude-work/skills/synced/
+.claude-work/skills/.trash/
 .claude-work/**/*.log
 .claude-work/**/.hook.log
