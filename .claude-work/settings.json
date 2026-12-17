@@ -24,7 +24,10 @@
       "Edit(.env.development)",
       "Edit(.env.staging)",
       "Edit(.env.production)",
-      "Edit(.env.test)"
+      "Edit(.env.test)",
+      "Read(~/.local/share/kicklog/**)",
+      "Edit(~/.local/share/kicklog/**)",
+      "Edit(~/.config/kicklog/**)"
     ],
     "defaultMode": "auto"
   },
