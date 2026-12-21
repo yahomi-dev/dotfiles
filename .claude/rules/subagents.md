@@ -17,18 +17,24 @@ Agent を呼ぶときは `model` と `effort` を必ず明示する。
 - 定型の調査と探索: `model: sonnet` か `haiku`
 - 設計と実装が混ざる作業は、設計の部分を先に確定してから実装を任せる
 
-## 会社用のプロファイルへの依頼
+## 別のプロファイルへの依頼
 
-Opus の実装は、Agent ツールの代わりに、会社用のプロファイル (`~/.claude-work`) の Claude に対話なしで依頼できる (既定のプロファイルの利用上限を節約するため)。  
+Agent ツールの代わりに、もう一方のプロファイルの Claude に対話なしで依頼できる (今のプロファイルの利用上限を節約するため)。  
+プロファイルは 2 つで、`work` が会社用 (`~/.claude-work`)、`personal` が既定のプロファイル (`~/.claude`)。  
 使うのは、ユーザが指示したときか、プロジェクトの CLAUDE.md や記録で決まっているときだけにする。
 
-- 依頼文をファイルに書き、`bash ~/.claude/scripts/claude-work-run.sh <名前> <作業ディレクトリ> <依頼文のパス>` を `run_in_background` で実行する  
+- 依頼文をファイルに書き、`bash ~/.claude/scripts/claude-profile-run.sh [--model <モデル>] [--effort <effort>] <work|personal> <名前> <作業ディレクトリ> <依頼文のパス>` を `run_in_background` で実行する  
+  依頼先は、今のセッションと別のプロファイルにする (今のプロファイルは `CLAUDE_CONFIG_DIR` で判断する。未設定なら `personal`)  
   既定は `--model opus --effort xhigh --permission-mode auto`  
-  結果は `~/.local/state/claude-work-run/<名前>.json`、標準エラーは `<名前>.err`、時刻は `<名前>.time`
+  モデルと effort は「モデルと effort」のセクションに従って指定する  
+  結果は `~/.local/state/claude-profile-run/<名前>.json`、標準エラーは `<名前>.err`、プロファイルとモデルと時刻は `<名前>.time`
+- 以前の `claude-work-run.sh <名前> <作業ディレクトリ> <依頼文のパス>` も、`work` への依頼として動く (結果は `~/.local/state/claude-work-run/`)
 - 依頼文、worktree、結果のファイルの扱いは、サブエージェントに任せるときと同じ
 - 実行中に指示を追加できない (セッション間のメッセージはプロファイルをまたがない)  
   依頼文に必要なことをすべて書く
-- このルールは両方のプロファイルが読むので、会社用のプロファイル (`CLAUDE_CONFIG_DIR` が `~/.claude-work`) のセッションでは使わない
+- 会社の情報を含む依頼を `personal` に出してよい  
+  前提は、個人のアカウントが有料のプランで、入力を学習に使わない設定にしていること (会社のルールは、この設定ができない無料の AI を禁止している)  
+  前提が崩れたときは、会社の情報を含む依頼を `personal` に出さない
 
 ## 依頼文に書くこと
 
