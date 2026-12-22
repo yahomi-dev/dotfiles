@@ -1,6 +1,7 @@
 {
   "env": {
     "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_SHELL": "/usr/bin/bash",
     "CLAUDE_CODE_THRIFTY_SONIC": "false",
     "EDITOR": "nvim",
     "DAILY_REPORT_DIR": "~/memo/ai-agent"
@@ -41,11 +42,29 @@
       "Edit(.env.test)",
       "Read(~/.local/share/kicklog/**)",
       "Edit(~/.local/share/kicklog/**)",
-      "Edit(~/.config/kicklog/**)"
+      "Edit(~/.config/kicklog/**)",
+      "Bash(npx skills *)",
+      "Bash(npx skills@*)",
+      "Bash(npx -y skills *)",
+      "Bash(npx -y skills@*)",
+      "Bash(npx --yes skills *)",
+      "Bash(npx --yes skills@*)",
+      "Bash(npm exec skills *)",
+      "Bash(npm exec skills@*)",
+      "Bash(npm exec -- skills *)",
+      "Bash(npm exec -- skills@*)",
+      "Bash(pnpm dlx skills *)",
+      "Bash(pnpm dlx skills@*)",
+      "Bash(pnpx skills *)",
+      "Bash(pnpx skills@*)",
+      "Bash(yarn dlx skills *)",
+      "Bash(yarn dlx skills@*)",
+      "Bash(bunx skills *)",
+      "Bash(bunx skills@*)"
     ],
     "defaultMode": "auto"
   },
-  "model": "fable",
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "hooks": {
     "PreToolUse": [
@@ -203,7 +222,7 @@
     "lua-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": false
   },
   "effortLevel": "high",
   "modelSettings": {
@@ -214,9 +233,12 @@
       "effortLevel": "xhigh"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "xhigh"
     },
     "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },

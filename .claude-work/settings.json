@@ -27,7 +27,25 @@
       "Edit(.env.test)",
       "Read(~/.local/share/kicklog/**)",
       "Edit(~/.local/share/kicklog/**)",
-      "Edit(~/.config/kicklog/**)"
+      "Edit(~/.config/kicklog/**)",
+      "Bash(npx skills *)",
+      "Bash(npx skills@*)",
+      "Bash(npx -y skills *)",
+      "Bash(npx -y skills@*)",
+      "Bash(npx --yes skills *)",
+      "Bash(npx --yes skills@*)",
+      "Bash(npm exec skills *)",
+      "Bash(npm exec skills@*)",
+      "Bash(npm exec -- skills *)",
+      "Bash(npm exec -- skills@*)",
+      "Bash(pnpm dlx skills *)",
+      "Bash(pnpm dlx skills@*)",
+      "Bash(pnpx skills *)",
+      "Bash(pnpx skills@*)",
+      "Bash(yarn dlx skills *)",
+      "Bash(yarn dlx skills@*)",
+      "Bash(bunx skills *)",
+      "Bash(bunx skills@*)"
     ],
     "defaultMode": "auto"
   },
@@ -110,6 +128,9 @@
       "effortLevel": "high"
     },
     "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },
