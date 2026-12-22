@@ -74,17 +74,19 @@ export EDITOR=nvim
 # ============================================================
 # プロンプト (vcs_info)
 # ============================================================
-autoload -Uz vcs_info
+autoload -Uz vcs_info add-zsh-hook
 setopt prompt_subst
-zstyle ':vcs_info:git:*' check-for-changes true
-zstyle ':vcs_info:git:*' stagedstr "%F{#00d7ff}+"
-zstyle ':vcs_info:*' formats "%F{cyan}%c[%b]%f"
-zstyle ':vcs_info:*' actionformats '[%b|%a]'
-precmd () { vcs_info }
 
-PROMPT='
-%F{green}(%~) %F %F{cyan}$vcs_info_msg_0_%f
-%# '
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' stagedstr '%F{#00d7ff}+'
+zstyle ':vcs_info:git:*' unstagedstr '%F{yellow}!'
+zstyle ':vcs_info:git:*' formats '%c%u%F{cyan}[%b]%f'
+zstyle ':vcs_info:git:*' actionformats '%c%u%F{red}[%b|%a]%f'
+
+add-zsh-hook precmd vcs_info
+
+PROMPT=$'\n%F{green}(%~)%f ${vcs_info_msg_0_}\n%(?..%F{red})%#%f '
 
 # ============================================================
 # 補完
